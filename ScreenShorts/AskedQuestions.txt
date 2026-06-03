@@ -1,0 +1,83 @@
+
+//to get all the notifications
+
+GET /api/notifications/:id 
+    Headers
+      -Authorization :Bearer <token>
+
+Response
+    {
+        status:200,
+        Notification:[
+            id,
+            studentid,
+            isread,
+            Message,
+        ]
+    }
+
+//to mark as read a notification
+
+POST /api/markasreadnotification/:id
+    Body:{
+        notificationId
+    }
+    Headers
+    -Authorization: Bearer <token>
+
+    Response
+    {
+        status:200
+        message:"notification is read"
+    }
+    
+
+Update notification
+set is_read=true where studentid="" AND notificationid=""
+
+//to get info about one notification
+
+GET /api/getinfonotification/:id&studentId
+    Headers
+    -Authorization: Bearer <token>
+Respone{
+    status:200,
+    data:{
+        id,
+        studentId,
+        type,
+        isread,
+        message
+    }
+}
+
+Create table Notification(
+    id   uuid get_random_uuid() primary_key,
+    type varchar(244) not_null,
+    message varchar(244) ,
+    studentid  notnull reference(id) Student,
+)
+
+SELECT * FROM notifications
+WHERE studentID = 1042 AND isRead = false
+ORDER BY createdAt DESC;
+limit=20 offset=(n-1) * limit
+
+//order of exe
+// from
+// where
+//offset
+//limit
+//order by
+//select
+
+//server send the data
+// client sees the data 
+
+
+//increased in databased computation cpu resourse, each row comparision
+//sorting
+
+create index idx_studentid_isread_createdAT
+on (studentID,isRead,createdAt DESC)
+

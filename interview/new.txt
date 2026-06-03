@@ -1,0 +1,12 @@
+name
+quantity
+calories
+protine
+carbs
+fat
+date
+weight avg
+
+sum every thing 
+
+create,get , cumulative , delete, 
